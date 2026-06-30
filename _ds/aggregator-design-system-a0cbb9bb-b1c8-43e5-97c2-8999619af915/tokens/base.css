@@ -1,0 +1,50 @@
+/*
+  Aggregator Design System — base element styles
+  ----------------------------------------------
+  Minimal global resets that bind the tokens to the page. Keep this lean;
+  components carry their own styling.
+*/
+
+:root {
+  color-scheme: light;
+}
+.dark {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base-lh);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* hairline default border color, matching the codebase */
+* {
+  border-color: hsl(var(--border));
+}
+
+/* tabular, monospaced figures everywhere numbers matter */
+.tabular,
+td.num,
+.amount,
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+}
+
+::selection {
+  background-color: hsl(var(--primary) / 0.16);
+}

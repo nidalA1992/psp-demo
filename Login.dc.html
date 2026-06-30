@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/tokens/base.css">
+  <link rel="stylesheet" href="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/styles.css">
+  <script src="_ds/aggregator-design-system-a0cbb9bb-b1c8-43e5-97c2-8999619af915/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;height:100%}
+    body{background:hsl(var(--background))}
+    *{box-sizing:border-box}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</helmet>
+
+<div class="{{ themeClass }}" style="min-height:100vh;background:hsl(var(--background));color:hsl(var(--foreground));font-family:var(--font-sans);display:flex;align-items:center;justify-content:center;padding:24px;position:relative">
+
+  <button onClick="{{ toggleTheme }}" aria-label="Тема" style="position:fixed;top:18px;right:18px;width:32px;height:32px;border-radius:6px;border:1px solid hsl(var(--input));background:hsl(var(--card));cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);color:hsl(var(--muted-foreground))">
+    <sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></sc-if>
+    <sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></sc-if>
+  </button>
+
+  <div style="width:384px;max-width:100%">
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px">
+      <span style="width:46px;height:46px;border-radius:11px;background:hsl(var(--primary));color:hsl(var(--primary-foreground));display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:600;font-size:19px;letter-spacing:-0.02em">S</span>
+      <div style="text-align:center;line-height:1.3">
+        <div style="font-size:13px;font-weight:600">SwiftPay</div>
+        <div style="font-size:12px;color:hsl(var(--muted-foreground))">Кабинет провайдера</div>
+      </div>
+    </div>
+
+    <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Card" hint-size="100%,auto">
+      <form onSubmit="{{ submit }}" style="padding:24px">
+        <div style="font-size:18px;font-weight:600;letter-spacing:-0.01em;margin-bottom:4px">Вход в кабинет</div>
+        <div style="font-size:12.5px;color:hsl(var(--muted-foreground));margin-bottom:20px">Войдите по корпоративному email</div>
+
+        <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:6px;margin-bottom:16px;background:hsl(var(--status-danger-soft));border:1px solid hsl(var(--status-danger) / 0.25);color:hsl(var(--status-danger-fg));font-size:13px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            {{ error }}
+          </div>
+        </sc-if>
+
+        <div style="margin-bottom:14px">
+          <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Label" htmlFor="email" hint-size="auto,16px">Email</x-import>
+          <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Input" id="email" type="email" autoComplete="username" value="{{ email }}" onChange="{{ onEmail }}" placeholder="you@company.com" hint-size="100%,32px"></x-import>
+        </div>
+
+        <div style="margin-bottom:14px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Label" htmlFor="password" hint-size="auto,16px">Пароль</x-import>
+            <a href="#" onClick="{{ preventLink }}" style="font-size:12px;color:hsl(var(--primary));text-decoration:none">Забыли пароль?</a>
+          </div>
+          <div style="position:relative">
+            <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Input" id="password" type="{{ pwType }}" autoComplete="current-password" value="{{ password }}" onChange="{{ onPassword }}" placeholder="••••••••" dc-props="{{ pwStyle }}" hint-size="100%,32px"></x-import>
+            <button type="button" onClick="{{ toggleShow }}" aria-label="Показать пароль" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:5px;border:none;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;color:hsl(var(--muted-foreground))">
+              <sc-if value="{{ showPw }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></sc-if>
+              <sc-if value="{{ hideIcon }}" hint-placeholder-val="{{ true }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></sc-if>
+            </button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Checkbox" label="Запомнить меня" default-checked="{{ true }}" hint-size="auto,20px"></x-import>
+        </div>
+
+        <div style="display:flex;justify-content:center">
+        <x-import component-from-global-scope="AggregatorDesignSystem_a0cbb9.Button" type="submit" disabled="{{ loading }}" hint-size="auto,32px">
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}"><span style="width:14px;height:14px;border:2px solid hsl(var(--primary-foreground) / 0.4);border-top-color:hsl(var(--primary-foreground));border-radius:50%;animation:spin .8s linear infinite;display:inline-block;margin-right:7px"></span>Вход…</sc-if>
+          <sc-if value="{{ notLoading }}" hint-placeholder-val="{{ true }}">Войти</sc-if>
+        </x-import>
+        </div>
+      </form>
+    </x-import>
+
+    <div style="text-align:center;font-size:11.5px;color:hsl(var(--muted-foreground));margin-top:16px;line-height:1.6;padding:0 12px">
+      <div style="font-family:var(--font-mono)">Демо: demo@swiftpay.io / demo123</div>
+      <div>Регистрация недоступна — аккаунт заводит агрегатор.</div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    email: 'demo@swiftpay.io',
+    password: 'demo123',
+    show: false,
+    loading: false,
+    error: '',
+    theme: (() => { try { return localStorage.getItem('agg-theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; } })(),
+  };
+
+  onEmail(e){ this.setState({ email: e.target.value }); }
+  onPassword(e){ this.setState({ password: e.target.value }); }
+  toggleShow(){ this.setState(s => ({ show: !s.show })); }
+  toggleTheme(){
+    this.setState(s => {
+      const t = s.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('agg-theme', t); } catch (e) {}
+      return { theme: t };
+    });
+  }
+  submit(e){
+    if (e && e.preventDefault) e.preventDefault();
+    if (this.state.loading) return;
+    this.setState({ error: '', loading: true });
+    setTimeout(() => {
+      const ok = this.state.email.trim().toLowerCase() === 'demo@swiftpay.io' && this.state.password === 'demo123';
+      if (ok) { window.location.href = './SwiftPay%20PSP.dc.html'; }
+      else { this.setState({ loading: false, error: 'Неверный email или пароль' }); }
+    }, 950);
+  }
+
+  renderVals(){
+    const dark = this.state.theme === 'dark';
+    return {
+      themeClass: dark ? 'dark' : '',
+      isDark: dark, isLight: !dark,
+      toggleTheme: () => this.toggleTheme(),
+      email: this.state.email, password: this.state.password,
+      onEmail: (e) => this.onEmail(e), onPassword: (e) => this.onPassword(e),
+      pwType: this.state.show ? 'text' : 'password',
+      pwStyle: { style: { paddingRight: 36 } },
+      showPw: this.state.show, hideIcon: !this.state.show,
+      toggleShow: () => this.toggleShow(),
+      loading: this.state.loading, notLoading: !this.state.loading,
+      error: this.state.error, hasError: !!this.state.error,
+      submit: (e) => this.submit(e),
+      preventLink: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/*
+  Aggregator Design System — webfonts
+  -----------------------------------
+  The production stack uses Inter (UI) and JetBrains Mono (data). These are
+  loaded from the Google Fonts CDN rather than bundled binaries. If you need a
+  fully offline / self-hosted build, drop the .woff2 files into assets/fonts/
+  and replace these imports with local @font-face rules.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");

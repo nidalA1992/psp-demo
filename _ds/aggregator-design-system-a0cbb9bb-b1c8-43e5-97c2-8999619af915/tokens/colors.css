@@ -1,0 +1,115 @@
+/*
+  Aggregator Design System — color tokens
+  ---------------------------------------
+  Source of truth: aggregator-ds/app/globals.css (codebase).
+  Values are HSL channel triplets (H S% L%) so they compose with hsl(var(--token))
+  and the /alpha modifier, exactly as the production codebase consumes them.
+
+  Cool slate neutrals, a single restrained azure accent, and a status vocabulary
+  (success / danger / warning / info / neutral) that drives every badge, dot and
+  row tint. Do NOT fork colors per cabinet — Admin, Merchant and PSP share these.
+*/
+
+:root {
+  /* --- surface & text (cool slate scale) --- */
+  --background: 210 20% 99%;  /* @kind color */
+  --foreground: 215 25% 15%;  /* @kind color */
+
+  --card: 0 0% 100%;  /* @kind color */
+  --card-foreground: 215 25% 15%;  /* @kind color */
+  --popover: 0 0% 100%;  /* @kind color */
+  --popover-foreground: 215 25% 15%;  /* @kind color */
+
+  --muted: 210 16% 96%;  /* @kind color */
+  --muted-foreground: 215 14% 42%;  /* @kind color */
+
+  /* --- accent (azure, restrained — primary action & focus only) --- */
+  --primary: 222 70% 48%;  /* @kind color */
+  --primary-foreground: 210 40% 99%;  /* @kind color */
+
+  --secondary: 210 16% 94%;  /* @kind color */
+  --secondary-foreground: 215 25% 20%;  /* @kind color */
+
+  --accent: 210 16% 94%;  /* @kind color */
+  --accent-foreground: 215 25% 20%;  /* @kind color */
+
+  /* --- feedback --- */
+  --destructive: 0 72% 48%;  /* @kind color */
+  --destructive-foreground: 0 0% 100%;  /* @kind color */
+
+  /* --- lines & inputs --- */
+  --border: 214 18% 89%;  /* @kind color */
+  --input: 214 18% 86%;  /* @kind color */
+  --ring: 222 70% 48%;  /* @kind color */
+
+  /* --- status semantics (badges, rows, dots) --- */
+  /* each status carries: solid (dot/strong) · soft-bg + soft-fg (badge) */
+  --status-success: 142 60% 36%;  /* @kind color */
+  --status-success-soft: 142 52% 95%;  /* @kind color */
+  --status-success-fg: 142 64% 26%;  /* @kind color */
+
+  --status-danger: 0 70% 47%;  /* @kind color */
+  --status-danger-soft: 0 78% 96%;  /* @kind color */
+  --status-danger-fg: 0 66% 40%;  /* @kind color */
+
+  --status-warning: 38 84% 45%;  /* @kind color */
+  --status-warning-soft: 40 90% 95%;  /* @kind color */
+  --status-warning-fg: 30 80% 34%;  /* @kind color */
+
+  --status-info: 222 70% 48%;  /* @kind color */
+  --status-info-soft: 222 72% 96%;  /* @kind color */
+  --status-info-fg: 222 64% 40%;  /* @kind color */
+
+  --status-neutral: 215 12% 50%;  /* @kind color */
+  --status-neutral-soft: 214 16% 95%;  /* @kind color */
+  --status-neutral-fg: 215 18% 38%;  /* @kind color */
+}
+
+.dark {
+  --background: 220 6% 7%;  /* @kind color */
+  --foreground: 210 10% 92%;  /* @kind color */
+
+  --card: 220 6% 10%;  /* @kind color */
+  --card-foreground: 210 10% 92%;  /* @kind color */
+  --popover: 220 6% 10%;  /* @kind color */
+  --popover-foreground: 210 10% 92%;  /* @kind color */
+
+  --muted: 220 5% 14%;  /* @kind color */
+  --muted-foreground: 220 6% 60%;  /* @kind color */
+
+  --primary: 218 75% 60%;  /* @kind color */
+  --primary-foreground: 220 8% 10%;  /* @kind color */
+
+  --secondary: 220 5% 16%;  /* @kind color */
+  --secondary-foreground: 210 10% 92%;  /* @kind color */
+
+  --accent: 220 5% 16%;  /* @kind color */
+  --accent-foreground: 210 10% 92%;  /* @kind color */
+
+  --destructive: 0 64% 52%;  /* @kind color */
+  --destructive-foreground: 0 0% 100%;  /* @kind color */
+
+  --border: 220 5% 18%;  /* @kind color */
+  --input: 220 5% 20%;  /* @kind color */
+  --ring: 218 75% 60%;  /* @kind color */
+
+  --status-success: 142 52% 48%;  /* @kind color */
+  --status-success-soft: 142 40% 16%;  /* @kind color */
+  --status-success-fg: 142 60% 72%;  /* @kind color */
+
+  --status-danger: 0 64% 58%;  /* @kind color */
+  --status-danger-soft: 0 40% 18%;  /* @kind color */
+  --status-danger-fg: 0 72% 78%;  /* @kind color */
+
+  --status-warning: 38 80% 56%;  /* @kind color */
+  --status-warning-soft: 36 50% 16%;  /* @kind color */
+  --status-warning-fg: 40 88% 72%;  /* @kind color */
+
+  --status-info: 218 80% 64%;  /* @kind color */
+  --status-info-soft: 220 50% 18%;  /* @kind color */
+  --status-info-fg: 218 84% 78%;  /* @kind color */
+
+  --status-neutral: 215 12% 60%;  /* @kind color */
+  --status-neutral-soft: 215 18% 20%;  /* @kind color */
+  --status-neutral-fg: 215 16% 70%;  /* @kind color */
+}

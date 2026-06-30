@@ -1,0 +1,42 @@
+/*
+  Aggregator Design System — spacing, radius & density tokens
+  -----------------------------------------------------------
+  Compact by design. 4px base step. Small radius (6px). Tables and
+  controls are deliberately tight — see --row-height / --control-height.
+*/
+
+:root {
+  /* radius — small, businesslike */
+  --radius: 0.375rem;             /* 6px — cards, inputs, buttons */
+  --radius-md: 0.25rem;           /* 4px — inner controls, tab triggers */
+  --radius-sm: 0.125rem;          /* 2px — tags, checkboxes */
+  --radius-full: 9999px;          /* dots, pills, avatars */
+
+  /* spacing scale (4px base) */
+  --space-0_5: 0.125rem;  /* 2px */
+  --space-1: 0.25rem;     /* 4px */
+  --space-1_5: 0.375rem;  /* 6px */
+  --space-2: 0.5rem;      /* 8px */
+  --space-2_5: 0.625rem;  /* 10px */
+  --space-3: 0.75rem;     /* 12px */
+  --space-4: 1rem;        /* 16px */
+  --space-5: 1.25rem;     /* 20px */
+  --space-6: 1.5rem;      /* 24px */
+  --space-8: 2rem;        /* 32px */
+  --space-10: 2.5rem;     /* 40px */
+  --space-12: 3rem;       /* 48px */
+
+  /* density — rows and controls are tight on purpose */
+  --row-height: 2.25rem;          /* 36px — table row */
+  --control-height: 2rem;         /* 32px — inputs, buttons, tabs */
+  --control-height-sm: 1.75rem;   /* 28px — small / inline controls */
+
+  /* elevation — restrained; back-office stays flat */
+  --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
+  --shadow: 0 1px 3px 0 hsl(215 25% 15% / 0.08), 0 1px 2px -1px hsl(215 25% 15% / 0.06);
+  --shadow-md: 0 4px 12px -2px hsl(215 25% 15% / 0.10);
+
+  /* focus ring width */
+  --ring-width: 2px;
+  --ring-offset: 1px;
+}
